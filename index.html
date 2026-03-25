@@ -5,16 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>Understanding TypeScript</title>
-    <script
-    src="https://maps.googleapis.com/maps/api/js?key=REDACTED_API_KEY"
-    defer
-  ></script>
-    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <script src="config.js"></script>
+    <script>
+      (function () {
+        var script = document.createElement("script");
+        script.src =
+          "https://maps.googleapis.com/maps/api/js?key=" +
+          window.MAPS_API_KEY;
+        script.defer = true;
+        document.head.appendChild(script);
+      })();
+    </script>
     <script src="dist/bundle.js" defer></script>
     <link rel="stylesheet" href="app.css">
   </head>
   <body>
-   
     <div id="map">
       <p>Please enter an address!</p>
     </div>
